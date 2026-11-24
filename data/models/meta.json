@@ -1,0 +1,33 @@
+{
+  "features": [
+    "rps_2",
+    "rps_5",
+    "rps_10",
+    "rps_slope",
+    "rps_max5",
+    "active_5",
+    "waiting_5",
+    "fpm_total_5",
+    "fpm_active_5",
+    "queue_5",
+    "cpu_5",
+    "throttle_frac_5"
+  ],
+  "H_BINS": 5,
+  "bin_s": 2.0,
+  "runs": [
+    "dc_ramp_r1",
+    "dc_spike_r1",
+    "dc_wave_r1",
+    "dk_ramp_r1",
+    "dk_ramp_r2",
+    "dk_spike_r1",
+    "dk_spike_r2",
+    "dk_wave_r1",
+    "dk_wave_r2",
+    "ds_ramp_r1",
+    "ds_spike_r1",
+    "ds_wave_r1"
+  ],
+  "n_rows": 8113
+}

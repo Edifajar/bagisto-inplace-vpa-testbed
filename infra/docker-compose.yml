@@ -1,0 +1,84 @@
+# Batas aplikasi diatur lewat profil: ./apply_profile.sh <nama>  (CPUS, MEM, PM_MAX_CHILDREN).
+# JANGAN menambah "name:" di level atas dan JANGAN menjalankan "docker compose down -v":
+# nama project menentukan nama volume (bagisto_db_data, influxdb_data) yang sudah berisi data.
+services:
+  bagisto_app:
+    build: .
+    container_name: bagisto_core
+    ports:
+      - "8080:80"
+    volumes:
+      # Source Bagisto ada di folder host ini. Jalankan artisan/composer lewat docker exec,
+      # BUKAN di macOS: cache config Laravel menyimpan path absolut.
+      - .:/var/www/html
+    depends_on:
+      - bagisto_db
+    restart: "no"                    # supaya OOM-kill/crash terlihat, tidak tertutup restart otomatis
+    environment:
+      PM_MAX_CHILDREN: ${PM_MAX_CHILDREN:-12}      # dibaca php-fpm lewat ${PM_MAX_CHILDREN}
+    memswap_limit: ${MEM:-1024M}     # = memory -> tanpa swap, OOM deterministik
+    deploy:
+      resources:
+        limits:
+          cpus: '${CPUS:-1.0}'       # parameter profil (lihat profiles/*.env)
+          memory: ${MEM:-1024M}
+
+  bagisto_db:
+    image: mariadb:10.11             # SESUAIKAN dengan versi volume yang ada (lihat catatan)
+    container_name: bagisto_db
+    restart: "no"
+    environment:
+      MARIADB_DATABASE: bagisto
+      MARIADB_USER: bagisto
+      MARIADB_PASSWORD: CHANGE_ME
+      MARIADB_ROOT_PASSWORD: CHANGE_ME
+    volumes:
+      - bagisto_db_data:/var/lib/mysql
+    deploy:
+      resources:
+        limits:
+          cpus: '1.0'
+          memory: 1024M
+
+  influxdb:
+    image: influxdb:2.7
+    container_name: influxdb_tesis
+    ports:
+      - "8086:8086"
+    environment:
+      - DOCKER_INFLUXDB_INIT_MODE=setup
+      - DOCKER_INFLUXDB_INIT_USERNAME=YOUR_ORG
+      - DOCKER_INFLUXDB_INIT_PASSWORD=CHANGE_ME
+      - DOCKER_INFLUXDB_INIT_ORG=YOUR_ORG
+      - DOCKER_INFLUXDB_INIT_BUCKET=metrics_bucket
+      - DOCKER_INFLUXDB_INIT_ADMIN_TOKEN=CHANGE_ME_INFLUX_TOKEN
+    volumes:
+      # Volume BARU: volume lama (influxdb_data) dibuat oleh versi InfluxDB yang lebih baru dari 2.7
+      # dan tidak bisa dibuka oleh influxdb:2.7. Volume lama dibiarkan utuh.
+      - influxdb_data_v27:/var/lib/influxdb2
+    deploy:
+      resources:
+        limits:
+          cpus: '1.0'
+          memory: 1024M
+
+  telegraf:
+    image: telegraf:1.38             # sesuaikan: docker exec telegraf_agent telegraf --version
+    container_name: telegraf_agent
+    user: root
+    entrypoint: ["telegraf"]
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock:ro
+      - ./telegraf.conf:/etc/telegraf/telegraf.conf:ro
+    depends_on:
+      - influxdb
+      - bagisto_app
+    deploy:
+      resources:
+        limits:
+          cpus: '0.5'
+          memory: 256M
+
+volumes:
+  bagisto_db_data:
+  influxdb_data_v27:

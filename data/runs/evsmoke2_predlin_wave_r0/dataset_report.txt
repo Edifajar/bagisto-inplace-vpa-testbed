@@ -1,0 +1,5 @@
+[dataset] dataset/evsmoke2_predlin_wave_r0.csv: 421 baris (361 fase skenario), skenario=wave, profil=p3cpu
+[dataset] durasi nyata 841s vs rencana 840s
+[dataset] telemetri kosong (%): {'cpu_pct': 2.6, 'mem_anon_mb': 2.6, 'fpm_total': 0.0, 'fpm_queue': 0.0}
+[dataset] gap request terbesar 8.1s | pengguna maks 87 | rps maks 82.5 | cpu maks 211% | anon maks 158 MB
+[dataset] baris CPU tersensor (>=97% batas 3.0 vCPU): 0.0%

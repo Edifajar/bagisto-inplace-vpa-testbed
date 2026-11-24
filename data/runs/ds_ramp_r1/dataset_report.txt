@@ -1,0 +1,5 @@
+[dataset] dataset/ds_ramp_r1.csv: 991 baris (901 fase skenario), skenario=ramp, profil=p3cpu
+[dataset] durasi nyata 1980s vs rencana 1980s
+[dataset] telemetri kosong (%): {'cpu_pct': 2.5, 'mem_anon_mb': 2.5, 'fpm_total': 0.0, 'fpm_queue': 0.0}
+[dataset] gap request terbesar 5.4s | pengguna maks 80 | rps maks 84.0 | cpu maks 222% | anon maks 126 MB
+[dataset] baris CPU tersensor (>=97% batas 3.0 vCPU): 0.0%

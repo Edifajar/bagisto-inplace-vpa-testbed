@@ -1,0 +1,4 @@
+[dataset] dataset/pr_drop_r1.csv: 482 baris (422 fase skenario), skenario=spike, profil=p3cpu
+[dataset] durasi nyata 961s vs rencana 960s
+[dataset] telemetri kosong (%): {'cpu_pct': 4.4, 'mem_anon_mb': 4.4, 'fpm_total': 0.0, 'fpm_queue': 0.0}
+[dataset] gap request terbesar 3.1s | pengguna maks 70 | rps maks 112.5 | cpu maks 135% | anon maks 273 MB

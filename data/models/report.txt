@@ -1,0 +1,79 @@
+[data] 12 run, 8113 baris (bin 2 s, fase skenario, p3cpu)
+[data] run: dc_ramp_r1, dc_spike_r1, dc_wave_r1, dk_ramp_r1, dk_ramp_r2, dk_spike_r1, dk_spike_r2, dk_wave_r1, dk_wave_r2, ds_ramp_r1, ds_spike_r1, ds_wave_r1
+[data] std CPU (poin %): 37.7
+
+== cpu_now | LORO (rata-rata lipatan; MAE/RMSE dalam poin %CPU) ==
+                          mae    rmse     r2
+model       feats                           
+gbm         load+state  8.888  12.473  0.875
+persistence -           0.000   0.000  1.000
+rf          load+state  8.841  12.480  0.876
+ridge       load+state  8.574  12.234  0.881
+
+== cpu_now | LOSO (rata-rata lipatan; MAE/RMSE dalam poin %CPU) ==
+                          mae    rmse     r2
+model       feats                           
+gbm         load+state  8.925  13.051  0.866
+persistence -           0.000   0.000  1.000
+rf          load+state  8.788  12.657  0.872
+ridge       load+state  8.502  12.370  0.878
+
+== cpu_fut | LORO (rata-rata lipatan; MAE/RMSE dalam poin %CPU) ==
+                           mae    rmse     r2
+model       feats                            
+gbm         load        15.483  22.083  0.614
+            load+state  15.428  22.067  0.616
+persistence -           20.050  28.074  0.369
+rf          load        15.855  22.431  0.601
+            load+state  15.341  21.930  0.619
+ridge       load        15.294  21.795  0.625
+            load+state  15.305  21.817  0.625
+
+== cpu_fut | LOSO (rata-rata lipatan; MAE/RMSE dalam poin %CPU) ==
+                           mae    rmse     r2
+model       feats                            
+gbm         load        15.688  22.324  0.607
+            load+state  15.652  22.418  0.602
+persistence -           19.760  27.803  0.378
+rf          load        15.839  22.414  0.602
+            load+state  15.735  22.370  0.602
+ridge       load        14.930  21.429  0.636
+            load+state  14.983  21.470  0.634
+
+== mem_fut | LORO (rata-rata lipatan; MAE/RMSE dalam MB) ==
+                          mae   rmse     r2
+model       feats                          
+gbm         load+state  3.012  4.332  0.159
+persistence -           3.050  5.208 -0.256
+rf          load+state  3.067  4.382  0.141
+ridge       load+state  3.391  4.638  0.075
+
+== mem_fut | LOSO (rata-rata lipatan; MAE/RMSE dalam MB) ==
+                          mae   rmse     r2
+model       feats                          
+gbm         load+state  3.293  4.834  0.104
+persistence -           3.078  5.345 -0.209
+rf          load+state  3.320  4.834  0.093
+ridge       load+state  3.758  5.066  0.022
+
+== MAE prakiraan CPU per regim beban (LORO, fitur load+state) ==
+                                   n    mae
+model       regim                          
+gbm         menengah(30-100)  4114.0  15.15
+            rendah(<30)       2969.0  10.04
+            tinggi(>100)      1030.0  29.46
+persistence menengah(30-100)  4114.0  20.91
+            rendah(<30)       2969.0  12.78
+            tinggi(>100)      1030.0  35.57
+rf          menengah(30-100)  4114.0  15.12
+            rendah(<30)       2969.0  10.08
+            tinggi(>100)      1030.0  29.10
+ridge       menengah(30-100)  4114.0  14.69
+            rendah(<30)       2969.0  10.26
+            tinggi(>100)      1030.0  29.52
+
+== Lantai kebisingan (replikasi identik, MAE/sqrt2: perkiraan dengan asumsi derau independen setara) ==
+scenario                       pair    n  mae_replicate  floor_est
+    ramp   dk_ramp_r1 vs dk_ramp_r2  355          22.00      15.56
+   spike ds_spike_r1 vs dc_spike_r1  895          15.53      10.98
+    wave   ds_wave_r1 vs dc_wave_r1 1196          19.44      13.74

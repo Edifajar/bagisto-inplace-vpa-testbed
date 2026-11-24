@@ -1,0 +1,5 @@
+[dataset] dataset/dk_spike_r2.csv: 421 baris (361 fase skenario), skenario=spike, profil=p3cpu
+[dataset] durasi nyata 841s vs rencana 840s
+[dataset] telemetri kosong (%): {'cpu_pct': 3.6, 'mem_anon_mb': 3.6, 'fpm_total': 0.2, 'fpm_queue': 0.2}
+[dataset] gap request terbesar 6.3s | pengguna maks 100 | rps maks 223.5 | cpu maks 311% | anon maks 133 MB
+[dataset] baris CPU tersensor (>=97% batas 3.0 vCPU): 0.6%

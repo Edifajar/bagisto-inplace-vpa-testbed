@@ -1,0 +1,5 @@
+[dataset] dataset/ev2_static_240_wave_r3.csv: 421 baris (361 fase skenario), skenario=wave, profil=p3cpu
+[dataset] durasi nyata 840s vs rencana 840s
+[dataset] telemetri kosong (%): {'cpu_pct': 4.8, 'mem_anon_mb': 4.8, 'fpm_total': 0.0, 'fpm_queue': 0.0}
+[dataset] gap request terbesar 3.4s | pengguna maks 87 | rps maks 107.5 | cpu maks 249% | anon maks 143 MB
+[dataset] baris CPU tersensor (>=97% batas 2.4 vCPU): 0.0%

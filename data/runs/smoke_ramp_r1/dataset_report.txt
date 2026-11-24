@@ -1,0 +1,5 @@
+[dataset] dataset/smoke_ramp_r1.csv: 137 baris (107 fase skenario), skenario=ramp, profil=p3cpu
+[dataset] durasi nyata 271s vs rencana 270s
+[dataset] telemetri kosong (%): {'cpu_pct': 17.5, 'mem_anon_mb': 17.5, 'fpm_total': 0.7, 'fpm_queue': 0.7}
+[dataset] gap request terbesar 5.6s | pengguna maks 80 | rps maks 83.0 | cpu maks 150% | anon maks 107 MB
+[dataset] baris CPU tersensor (>=97% batas 3.0 vCPU): 0.0%

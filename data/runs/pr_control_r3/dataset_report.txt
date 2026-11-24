@@ -1,0 +1,4 @@
+[dataset] dataset/pr_control_r3.csv: 481 baris (421 fase skenario), skenario=hold, profil=p3cpu
+[dataset] durasi nyata 960s vs rencana 960s
+[dataset] telemetri kosong (%): {'cpu_pct': 3.5, 'mem_anon_mb': 3.5, 'fpm_total': 0.0, 'fpm_queue': 0.0}
+[dataset] gap request terbesar 4.0s | pengguna maks 30 | rps maks 68.0 | cpu maks 131% | anon maks 111 MB

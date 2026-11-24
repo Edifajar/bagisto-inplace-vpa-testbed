@@ -1,0 +1,4 @@
+[dataset] dataset/sw_u80.csv: 511 baris (451 fase skenario), skenario=hold, profil=p2cpu
+[dataset] durasi nyata 1021s vs rencana 1020s
+[dataset] telemetri kosong (%): {'cpu_pct': 2.5, 'mem_anon_mb': 2.5, 'fpm_total': 30.9, 'fpm_queue': 30.9}
+[dataset] gap request terbesar 8.1s | pengguna maks 80 | rps maks 74.5 | cpu maks 192% | anon maks 212 MB

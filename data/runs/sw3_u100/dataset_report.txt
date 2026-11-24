@@ -1,0 +1,4 @@
+[dataset] dataset/sw3_u100.csv: 473 baris (413 fase skenario), skenario=hold, profil=p3cpu
+[dataset] durasi nyata 945s vs rencana 945s
+[dataset] telemetri kosong (%): {'cpu_pct': 2.5, 'mem_anon_mb': 2.5, 'fpm_total': 0.0, 'fpm_queue': 0.0}
+[dataset] gap request terbesar 7.9s | pengguna maks 100 | rps maks 108.5 | cpu maks 303% | anon maks 274 MB

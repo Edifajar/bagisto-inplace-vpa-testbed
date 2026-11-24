@@ -1,0 +1,134 @@
+waktu: 2026-11-11 14:25:18 +0700
+
+===== PERANGKAT KERAS DAN OS =====
+$ system_profiler SPHardwareDataType | egrep 'Model Name|Model Identifier|Chip|Total Number of Cores|Memory'
+2026-11-11 14:25:18.495 system_profiler[55732:7475468] hw.cpufamily: 0x6f5129ac
+      Model Name: MacBook Air
+      Model Identifier: Mac16,12
+      Chip: Apple M4
+      Total Number of Cores: 10 (4 Performance and 6 Efficiency)
+      Memory: 16 GB
+$ sw_vers
+ProductName:		macOS
+ProductVersion:		26.6.2
+BuildVersion:		25G83
+$ pmset -g batt | head -2
+Now drawing from 'Battery Power'
+ -InternalBattery-0 (id=22347875)	100%; discharging; 10:31 remaining present: true
+
+===== DOCKER =====
+$ docker version --format client={{.Client.Version}} server={{.Server.Version}}
+client=29.8.0 server=29.8.0
+$ docker info 2>/dev/null | egrep 'CPUs|Total Memory|Operating System|Kernel Version|Cgroup'
+ Cgroup Driver: cgroupfs
+ Cgroup Version: 2
+ Kernel Version: 7.0.12-linuxkit
+ Operating System: Docker Desktop
+ CPUs: 10
+ Total Memory: 7.748GiB
+$ docker compose version
+Docker Compose version v5.5.1
+$ docker ps --format '{{.Names}}\t{{.Image}}\t{{.Status}}'
+bagisto_core	tesis-bagisto_app	Up 27 minutes
+influxdb_tesis	influxdb:2.7	Up 6 days
+telegraf_agent	telegraf:1.38	Up 2 days
+bagisto_db	mariadb:10.11	Up 6 days
+$ docker inspect --format 'bagisto_core: NanoCpus={{.HostConfig.NanoCpus}} Memory={{.HostConfig.Memory}} MemorySwap={{.HostConfig.MemorySwap}} Started={{.State.StartedAt}} Image={{.Config.Image}}' bagisto_core
+bagisto_core: NanoCpus=1425000000 Memory=415236096 MemorySwap=415236096 Started=2026-11-11T06:58:08.332583012Z Image=tesis-bagisto_app
+$ docker inspect --format 'bagisto_db: NanoCpus={{.HostConfig.NanoCpus}} Memory={{.HostConfig.Memory}} MemorySwap={{.HostConfig.MemorySwap}} Started={{.State.StartedAt}} Image={{.Config.Image}}' bagisto_db
+bagisto_db: NanoCpus=1000000000 Memory=1073741824 MemorySwap=2147483648 Started=2026-11-04T12:55:45.616895053Z Image=mariadb:10.11
+$ docker inspect --format 'influxdb_tesis: NanoCpus={{.HostConfig.NanoCpus}} Memory={{.HostConfig.Memory}} MemorySwap={{.HostConfig.MemorySwap}} Started={{.State.StartedAt}} Image={{.Config.Image}}' influxdb_tesis
+influxdb_tesis: NanoCpus=1000000000 Memory=1073741824 MemorySwap=2147483648 Started=2026-11-04T12:55:45.533040845Z Image=influxdb:2.7
+$ docker inspect --format 'telegraf_agent: NanoCpus={{.HostConfig.NanoCpus}} Memory={{.HostConfig.Memory}} MemorySwap={{.HostConfig.MemorySwap}} Started={{.State.StartedAt}} Image={{.Config.Image}}' telegraf_agent
+telegraf_agent: NanoCpus=500000000 Memory=268435456 MemorySwap=536870912 Started=2026-11-08T09:05:11.662137096Z Image=telegraf:1.38
+
+===== VERSI PERANGKAT LUNAK DI KONTAINER =====
+$ docker exec bagisto_core php -v | head -1
+PHP 8.3.36 (cli) (built: Nov  5 2026 07:27:35) (NTS)
+$ docker exec bagisto_core nginx -v
+nginx version: nginx/1.26.3
+$ docker exec bagisto_core php -m | egrep -i 'opcache|pdo_mysql|intl|gd' | tr '\n' ' '
+gd intl pdo_mysql Zend OPcache Zend OPcache $ docker exec bagisto_core composer show bagisto/bagisto 2>/dev/null | egrep 'name|versions'
+$ docker exec bagisto_core grep -E '^(APP_ENV|APP_DEBUG|LOG_LEVEL|SESSION_DRIVER|CACHE_STORE|QUEUE_CONNECTION|DB_CONNECTION)=' .env
+APP_ENV=production
+APP_DEBUG=false
+LOG_LEVEL=warning
+DB_CONNECTION="mysql"
+SESSION_DRIVER=database
+QUEUE_CONNECTION=sync
+CACHE_STORE=file
+$ docker exec bagisto_core php-fpm -tt 2>&1 | egrep 'pm\.|pm =' | head -12
+[11-Nov-2026 07:25:19] NOTICE: 	pm = dynamic
+[11-Nov-2026 07:25:19] NOTICE: 	pm.max_children = 36
+[11-Nov-2026 07:25:19] NOTICE: 	pm.start_servers = 3
+[11-Nov-2026 07:25:19] NOTICE: 	pm.min_spare_servers = 2
+[11-Nov-2026 07:25:19] NOTICE: 	pm.max_spare_servers = 4
+[11-Nov-2026 07:25:19] NOTICE: 	pm.max_spawn_rate = 32
+[11-Nov-2026 07:25:19] NOTICE: 	pm.process_idle_timeout = 10
+[11-Nov-2026 07:25:19] NOTICE: 	pm.max_requests = 500
+[11-Nov-2026 07:25:19] NOTICE: 	pm.status_path = /fpm-status
+[11-Nov-2026 07:25:19] NOTICE: 	pm.status_listen = 127.0.0.1:9001
+[11-Nov-2026 07:25:19] NOTICE: configuration file /usr/local/etc/php-fpm.conf test is successful
+$ docker exec bagisto_core printenv PM_MAX_CHILDREN
+36
+$ docker exec bagisto_core cat /sys/fs/cgroup/cpu.max /sys/fs/cgroup/memory.max
+142500 100000
+415236096
+$ docker exec bagisto_db mariadb --version
+mariadb  Ver 15.1 Distrib 10.11.19-MariaDB, for debian-linux-gnu (aarch64) using  EditLine wrapper
+$ docker exec telegraf_agent telegraf --version
+Telegraf 1.38.4 (git: HEAD@c79b06d5)
+$ docker exec influxdb_tesis influxd version
+InfluxDB v2.7.12 (git: ec9dcde5d6) build_date: 2025-05-20T22:48:49Z
+
+===== DATA KATALOG (jumlah baris) =====
+$ docker exec -e MYSQL_PWD=bagisto bagisto_db mariadb -ubagisto bagisto -N -e "SELECT 'products',COUNT(*) FROM products UNION ALL SELECT 'categories',COUNT(*) FROM categories UNION ALL SELECT 'sessions',COUNT(*) FROM sessions UNION ALL SELECT 'orders',COUNT(*) FROM orders"
+products	143
+categories	41
+sessions	828
+orders	0
+
+===== PERANGKAT LUNAK DI MAC =====
+$ python3 --version
+Python 3.14.3
+$ locust --version
+locust 2.47.0 from /Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/site-packages/locust (Python 3.14.3)
+$ python3 -c 'import pandas,numpy,sklearn;print("pandas",pandas.__version__,"numpy",numpy.__version__,"sklearn",sklearn.__version__)'
+pandas 3.0.1 numpy 2.4.3 sklearn 1.9.0
+
+===== HASH BERKAS (versi eksperimen) =====
+68587f9e3bc5dde4d934024f4d709a7275d00298258a8abedca26ff2046f4a62  /Users/USER/Projects/docker/tesis/docker-compose.yml
+0b7d93a60d88b05dde62b670edeb43c3a3dfb68ab20cbefc76d8e60b3334b03e  /Users/USER/Projects/docker/tesis/Dockerfile
+b40a4aa3051385bfaa356ce7c9cedc4c31d42d483be40edbccf6d9a0e46b3e21  /Users/USER/Projects/docker/tesis/telegraf.conf
+bb5ffce7ff426612b20547c8f822b63f0b9786daa4de52026dd3331dcc96eadd  /Users/USER/Projects/docker/tesis/apply_profile.sh
+08f264740a99529610ce61ca348b04ba116aeae83f58ea5a93d342e6278141b8  /Users/USER/Projects/docker/tesis/docker/nginx.conf
+d7dffc94fe1e709ac17f7ddaea22d966fb596ef118b0e0317af649090d9f4a55  /Users/USER/Projects/docker/tesis/docker/php-fpm-pool.conf
+20c28719242d30d16355c683a402cde3d88929461895e6cdb8860d92e608dda9  /Users/USER/Projects/docker/tesis/docker/php.ini
+23790a10eec585e46620445b22ccc2c623a194c7ec9acfc448f093766c5ec116  /Users/USER/Projects/docker/tesis/docker/supervisord.conf
+132fbde1a151f19a58e83d5b6c5bf62b9bc85284ffbe0b7c3f05e5a0f426a375  /Users/USER/Projects/docker/tesis/profiles/eval_1cpu.env
+d2cbc78fe5aaa11ef89f98f6370137a3ca46216b4613627ca160e0a0cb325d44  /Users/USER/Projects/docker/tesis/profiles/p2cpu.env
+ccb99772efcd837de851e1df79f0db162e89ab21718ee14fca41811c9831b145  /Users/USER/Projects/docker/tesis/profiles/p3cpu.env
+af6ffe452894d129ac0bb4d7669f91e1b3d00a4d37438b978870b7d447939d67  locustfile.py
+e7954e97136b66afb887dc45c2b367d9b600f51e482bc1dfaf9e9564fce2977c  shapes.py
+19ae88957502c166479638acc3044dbd7c246fdcdc46bbaef138488be8eda16a  build_catalog.py
+48c6b05fa2a3689f2daf8ff50cd0478b3be20b056001711ee572872092f91ab4  build_dataset.py
+abd3925c52281a5246608635d5ff458151ca428dc2faea39cdde99aac9c84799  analyze_steps.py
+5c695d3da863f82539408798c4b9905274fd6c588b75a8b11e894b34688e6047  run_scenarios.sh
+9047a0e7aa5f6e81cbc6902a1d22cfffc4c889e54d9e4bf2ec6d5e1182f11326  run_steps.sh
+0c7bedb805d2b4d1250614efb25d8d72b88af71749f61388faa083d8c8bc9a6b  catalog.json
+aba373d2ebb34f454be585c84e9732398767e100e28fdbae64dfcd558c06910c  features.py
+eabfac506772c35888f0460bdedcf73b3bdbf1b13a4acbf394761ceaf67c06f1  train_models.py
+9bfac4eb847550b7c8f70896c88765982ea20289dacc3ef98494d02a7e3b5817  controller.py
+e38b2ced0ebd9562e2677a3b7fdf0271fcada909a5af9efa0196e4c4a3c207f5  sim_plant.py
+d725157ea618e41f013bd099a3f9cc6fa3be1863af7822a8539e0552a04f3b27  eval_metrics.py
+2c5623c3e6dfb8accc401de348912da2c22c6e9805be5aef3b6cf44317e95264  summarize_eval.py
+fdb2447053246e4c46b731d31d57f5b3ad004eb68f45acb0fa8b3eeea68620a2  run_eval.sh
+9709494969f3f8f6641ae53f8207b1218fd4ba568d859a51db6c86e8f7fe5afa  run_limit_sweep.sh
+7d1e8e8a6d1b230a51843043a19362a07bfd9f06b415e49b0cf7c52104f29f18  analyze_sweep.py
+dcf35c3b4f5d3224d16f19368c119b93fbe58a190158a8caf8bc74ef074b0415  models/meta.json
+21e95f5a9f2f1b1b9ec4e23c97025bef63fe9fe4a4f3068d5638df36f336cad3  models/cpu_fut_ridge.joblib
+66b7e0149e726047cfbddf816e856676ae5946fbc5a219afe03e68952b14c35d  models/cpu_fut_rf.joblib
+d7b4b6db0317d5bfc316137520fee4d1e19cb604135c6e5e731f13028c93c7fc  models/cpu_now_ridge.joblib
+42afad4dd47d569f0c875c579b23c736c2e06ea673da0fa7598f1050797f93a0  models/cpu_now_rf.joblib
+51400873bb6a89fc710ed9b790b9798c65df2d3489defdb29dec7b3561337e2c  models/mem_fut_ridge.joblib
+add9cec1847ddd29cc1c749c440bda081fd1e6a3a5d86b807ebc87e34622ab91  models/mem_fut_rf.joblib

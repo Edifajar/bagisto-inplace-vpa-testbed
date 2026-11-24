@@ -1,0 +1,5 @@
+[dataset] dataset/ev2_reactvpa_spike_r2.csv: 421 baris (361 fase skenario), skenario=spike, profil=p3cpu
+[dataset] durasi nyata 841s vs rencana 840s
+[dataset] telemetri kosong (%): {'cpu_pct': 3.6, 'mem_anon_mb': 3.6, 'fpm_total': 0.0, 'fpm_queue': 0.0}
+[dataset] gap request terbesar 5.6s | pengguna maks 100 | rps maks 88.5 | cpu maks 132% | anon maks 288 MB
+[dataset] baris CPU tersensor (>=97% batas 3.0 vCPU): 0.0%

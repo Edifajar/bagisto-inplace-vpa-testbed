@@ -1,0 +1,5 @@
+[dataset] dataset/ds_wave_r1.csv: 1291 baris (1201 fase skenario), skenario=wave, profil=p3cpu
+[dataset] durasi nyata 2580s vs rencana 2580s
+[dataset] telemetri kosong (%): {'cpu_pct': 2.9, 'mem_anon_mb': 2.9, 'fpm_total': 0.0, 'fpm_queue': 0.0}
+[dataset] gap request terbesar 5.6s | pengguna maks 87 | rps maks 84.5 | cpu maks 306% | anon maks 129 MB
+[dataset] baris CPU tersensor (>=97% batas 3.0 vCPU): 0.1%

@@ -1,0 +1,5 @@
+[dataset] dataset/ev_reactive_m125_wave_r5.csv: 422 baris (362 fase skenario), skenario=wave, profil=p3cpu
+[dataset] durasi nyata 841s vs rencana 840s
+[dataset] telemetri kosong (%): {'cpu_pct': 2.6, 'mem_anon_mb': 2.6, 'fpm_total': 0.0, 'fpm_queue': 0.0}
+[dataset] gap request terbesar 3.5s | pengguna maks 87 | rps maks 109.5 | cpu maks 199% | anon maks 127 MB
+[dataset] baris CPU tersensor (>=97% batas 3.0 vCPU): 0.0%

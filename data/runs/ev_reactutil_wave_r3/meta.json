@@ -1,0 +1,72 @@
+{
+  "t0_epoch": 1794454428.8687983,
+  "run_id": "ev_reactutil_wave_r3",
+  "host": "http://localhost:8080",
+  "params": {
+    "SHAPE": "wave",
+    "MAX_USERS": 100,
+    "DURATION": 720,
+    "WARMUP_SECONDS": 120,
+    "WARMUP_USERS": 50,
+    "STEP_USERS": 10,
+    "STEP_SECONDS": 90,
+    "RAMP_SECONDS": 1500,
+    "BASE_USERS": 10,
+    "SPIKE_AT": 300,
+    "SPIKE_LEN": 300,
+    "WAVE_MID": 0.5,
+    "WAVE_A1": 0.3,
+    "WAVE_P1": 360,
+    "WAVE_A2": 0.2,
+    "WAVE_P2": 120
+  },
+  "think": [
+    5.0,
+    15.0
+  ],
+  "weights": {
+    "home": 3,
+    "category": 4,
+    "product": 5,
+    "add_to_cart": 2,
+    "checkout": 1
+  },
+  "home_carousels": [
+    [
+      "4",
+      "created_at-desc",
+      "10"
+    ],
+    [
+      "2",
+      "created_at-desc",
+      "10"
+    ],
+    [
+      "3",
+      "price-desc",
+      "10"
+    ],
+    [
+      "26",
+      "name-asc",
+      "30"
+    ]
+  ],
+  "filter_attr_ids": [
+    "11",
+    "23",
+    "24",
+    "25"
+  ],
+  "n_categories": 40,
+  "n_products": 31,
+  "n_addable": 5,
+  "locust_version": "2.47.0",
+  "notes": "controller=reactutil;profile=p3cpu;cpus=3.0;pm=36;think=5-15;rep=3;timeprofile=ringkas;container_start=2026-11-12T03:33:12.195176756Z;generator_same_host",
+  "planned_duration_s": 840,
+  "start_epoch": 1794454428.869653,
+  "end_epoch": 1794455269.92885,
+  "requests_logged": 24347,
+  "wall_elapsed_s": 841.0600516796112
+}

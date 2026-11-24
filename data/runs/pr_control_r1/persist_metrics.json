@@ -1,0 +1,18 @@
+{
+  "run_id": "pr_control_r1",
+  "kind": "control",
+  "limit": 1.3,
+  "rep": "1",
+  "pra": {
+    "windows": 84,
+    "p95_median_ms": 201.78738832473738,
+    "p95_max_ms": 735.4400634765624,
+    "windows_over_500": 1,
+    "windows_over_3s": 0,
+    "max_consecutive_over_3s": 0,
+    "rps_mean": 16.610714285714284,
+    "fail_pct_mean": 0.0,
+    "timeout_pct_mean": 0.0,
+    "users_median": 30.0
+  }
+}

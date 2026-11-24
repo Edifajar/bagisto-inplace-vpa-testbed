@@ -1,0 +1,5 @@
+[dataset] dataset/ev_predrf_spike_r6.csv: 420 baris (360 fase skenario), skenario=spike, profil=p3cpu
+[dataset] durasi nyata 840s vs rencana 840s
+[dataset] telemetri kosong (%): {'cpu_pct': 5.0, 'mem_anon_mb': 5.0, 'fpm_total': 0.0, 'fpm_queue': 0.0}
+[dataset] gap request terbesar 6.1s | pengguna maks 100 | rps maks 208.0 | cpu maks 296% | anon maks 173 MB
+[dataset] baris CPU tersensor (>=97% batas 3.0 vCPU): 0.3%

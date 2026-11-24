@@ -1,0 +1,45 @@
+{
+  "run_id": "pr_drop_r2",
+  "kind": "drop",
+  "limit": 1.3,
+  "rep": "2",
+  "pra": {
+    "windows": 24,
+    "p95_median_ms": 189.8949861526489,
+    "p95_max_ms": 3725.839996337889,
+    "windows_over_500": 1,
+    "windows_over_3s": 1,
+    "max_consecutive_over_3s": 1,
+    "rps_mean": 17.645833333333332,
+    "fail_pct_mean": 0.0,
+    "timeout_pct_mean": 0.0,
+    "users_median": 30.0
+  },
+  "pemicu": {
+    "windows": 18,
+    "p95_median_ms": 669.752615690231,
+    "p95_max_ms": 6339.300036430359,
+    "windows_over_500": 11,
+    "windows_over_3s": 6,
+    "max_consecutive_over_3s": 5,
+    "rps_mean": 33.91111111111111,
+    "fail_pct_mean": 0.02153316106804483,
+    "timeout_pct_mean": 0.02153316106804479,
+    "users_median": 70.0
+  },
+  "pasca": {
+    "windows": 42,
+    "p95_median_ms": 195.75005173683164,
+    "p95_max_ms": 979.7400474548336,
+    "windows_over_500": 1,
+    "windows_over_3s": 0,
+    "max_consecutive_over_3s": 0,
+    "rps_mean": 16.169047619047618,
+    "fail_pct_mean": 0.0,
+    "timeout_pct_mean": 0.0,
+    "users_median": 30.0
+  },
+  "metastable": false,
+  "recovery_s_after_drop": 10.0,
+  "post_last60s_p95_ms": 197.70247340202332
+}

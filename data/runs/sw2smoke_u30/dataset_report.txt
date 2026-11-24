@@ -1,0 +1,4 @@
+[dataset] dataset/sw2smoke_u30.csv: 196 baris (166 fase skenario), skenario=hold, profil=p2cpu
+[dataset] durasi nyata 391s vs rencana 390s
+[dataset] telemetri kosong (%): {'cpu_pct': 2.6, 'mem_anon_mb': 2.6, 'fpm_total': 0.0, 'fpm_queue': 0.0}
+[dataset] gap request terbesar 5.9s | pengguna maks 30 | rps maks 41.0 | cpu maks 133% | anon maks 205 MB

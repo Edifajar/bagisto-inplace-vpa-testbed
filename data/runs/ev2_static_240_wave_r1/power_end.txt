@@ -1,0 +1,2 @@
+Now drawing from 'AC Power'
+ -InternalBattery-0 (id=22347875)	83%; charging; 1:08 remaining present: true

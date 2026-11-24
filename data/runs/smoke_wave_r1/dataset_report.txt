@@ -1,0 +1,5 @@
+[dataset] dataset/smoke_wave_r1.csv: 136 baris (106 fase skenario), skenario=wave, profil=p3cpu
+[dataset] durasi nyata 271s vs rencana 270s
+[dataset] telemetri kosong (%): {'cpu_pct': 21.3, 'mem_anon_mb': 21.3, 'fpm_total': 0.0, 'fpm_queue': 0.0}
+[dataset] gap request terbesar 5.5s | pengguna maks 93 | rps maks 76.0 | cpu maks 159% | anon maks 108 MB
+[dataset] baris CPU tersensor (>=97% batas 3.0 vCPU): 0.0%

@@ -1,0 +1,5 @@
+[dataset] dataset/smoke_spike_r1.csv: 137 baris (107 fase skenario), skenario=spike, profil=p3cpu
+[dataset] durasi nyata 271s vs rencana 270s
+[dataset] telemetri kosong (%): {'cpu_pct': 18.2, 'mem_anon_mb': 18.2, 'fpm_total': 2.2, 'fpm_queue': 2.2}
+[dataset] gap request terbesar 5.3s | pengguna maks 100 | rps maks 225.0 | cpu maks 278% | anon maks 129 MB
+[dataset] baris CPU tersensor (>=97% batas 3.0 vCPU): 0.0%

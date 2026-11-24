@@ -1,0 +1,400 @@
+{
+  "base": "http://localhost:8080",
+  "categories": [
+    {
+      "id": 2,
+      "path": "/mens",
+      "name": "Pria"
+    },
+    {
+      "id": 5,
+      "path": "/formal-wear-men",
+      "name": "Pakaian Formal"
+    },
+    {
+      "id": 6,
+      "path": "/casual-wear-men",
+      "name": "Pakaian Kasual"
+    },
+    {
+      "id": 7,
+      "path": "/active-wear",
+      "name": "Pakaian Olahraga"
+    },
+    {
+      "id": 8,
+      "path": "/footwear",
+      "name": "Alas Kaki"
+    },
+    {
+      "id": 3,
+      "path": "/kids",
+      "name": "Anak-anak"
+    },
+    {
+      "id": 13,
+      "path": "/girls-clothing",
+      "name": "Pakaian Formal"
+    },
+    {
+      "id": 14,
+      "path": "/boys-clothing",
+      "name": "Pakaian Kasual"
+    },
+    {
+      "id": 15,
+      "path": "/girls-footwear",
+      "name": "Pakaian Olahraga"
+    },
+    {
+      "id": 16,
+      "path": "/boys-footwear",
+      "name": "Alas Kaki"
+    },
+    {
+      "id": 4,
+      "path": "/womens",
+      "name": "Wanita"
+    },
+    {
+      "id": 9,
+      "path": "/formal-wear-female",
+      "name": "Pakaian Anak Perempuan"
+    },
+    {
+      "id": 10,
+      "path": "/casual-wear-female",
+      "name": "Pakaian Anak Laki-laki"
+    },
+    {
+      "id": 11,
+      "path": "/active-wear-female",
+      "name": "Sepatu Anak Perempuan"
+    },
+    {
+      "id": 12,
+      "path": "/footwear-female",
+      "name": "Sepatu Anak Laki-laki"
+    },
+    {
+      "id": 17,
+      "path": "/wellness",
+      "name": "Kesehatan"
+    },
+    {
+      "id": 18,
+      "path": "/downloadable-yoga-tutorial",
+      "name": "Tutorial Yoga yang Dapat Diunduh"
+    },
+    {
+      "id": 19,
+      "path": "/e-books",
+      "name": "E-Book"
+    },
+    {
+      "id": 20,
+      "path": "/movie-pass",
+      "name": "Tiket Film"
+    },
+    {
+      "id": 21,
+      "path": "/bookings",
+      "name": "Pemesanan"
+    },
+    {
+      "id": 22,
+      "path": "/appointment-booking",
+      "name": "Pemesanan Janji"
+    },
+    {
+      "id": 23,
+      "path": "/event-booking",
+      "name": "Pemesanan Acara"
+    },
+    {
+      "id": 24,
+      "path": "/community-hall-bookings",
+      "name": "Pemesanan Balai Komunitas"
+    },
+    {
+      "id": 25,
+      "path": "/table-booking",
+      "name": "Pemesanan Meja"
+    },
+    {
+      "id": 26,
+      "path": "/rental-booking",
+      "name": "Pemesanan Sewa"
+    },
+    {
+      "id": 27,
+      "path": "/electronics",
+      "name": "Elektronik"
+    },
+    {
+      "id": 28,
+      "path": "/mobile-phones-accessories",
+      "name": "Ponsel & Aksesori"
+    },
+    {
+      "id": 29,
+      "path": "/laptops-tablets",
+      "name": "Laptop & Tablet"
+    },
+    {
+      "id": 30,
+      "path": "/audio-devices",
+      "name": "Perangkat Audio"
+    },
+    {
+      "id": 31,
+      "path": "/smart-home-automation",
+      "name": "Rumah Pintar & Otomatisasi"
+    },
+    {
+      "id": 32,
+      "path": "/household",
+      "name": "Rumah Tangga"
+    },
+    {
+      "id": 33,
+      "path": "/kitchen-appliances",
+      "name": "Peralatan Dapur"
+    },
+    {
+      "id": 34,
+      "path": "/cookware-dining",
+      "name": "Peralatan Masak & Makan"
+    },
+    {
+      "id": 35,
+      "path": "/furniture-decor",
+      "name": "Furnitur & Dekorasi"
+    },
+    {
+      "id": 36,
+      "path": "/cleaning-supplies",
+      "name": "Perlengkapan Kebersihan"
+    },
+    {
+      "id": 37,
+      "path": "/books-stationery",
+      "name": "Buku & Alat Tulis"
+    },
+    {
+      "id": 38,
+      "path": "/fiction-non-fiction-books",
+      "name": "Fiksi & Non-Fiksi"
+    },
+    {
+      "id": 39,
+      "path": "/educational-academic",
+      "name": "Pendidikan & Akademik"
+    },
+    {
+      "id": 40,
+      "path": "/office-supplies",
+      "name": "Perlengkapan Kantor"
+    },
+    {
+      "id": 41,
+      "path": "/art-craft-materials",
+      "name": "Bahan Seni & Kerajinan"
+    }
+  ],
+  "products": [
+    {
+      "id": 135,
+      "path": "/executive-elegance-mens-formal-office-suit",
+      "type": null,
+      "name": "Executive Elegance Setelan Formal Kantor Pria"
+    },
+    {
+      "id": 58,
+      "path": "/all-in-one-smart-casual-outfit-set",
+      "type": null,
+      "name": "Set Outfit Smart Casual Serba Ada"
+    },
+    {
+      "id": 89,
+      "path": "/earthtone-mens-classic-brown-leather-jacket",
+      "type": null,
+      "name": "Jaket Kulit Cokelat Klasik Pria EarthTone"
+    },
+    {
+      "id": 109,
+      "path": "/urban-edge-mens-high-ankle-sneakers",
+      "type": null,
+      "name": "Sneakers Pria Urban Edge High Ankle"
+    },
+    {
+      "id": 83,
+      "path": "/purestride-mens-classic-white-sneakers",
+      "type": null,
+      "name": "Sneakers Putih Klasik Pria PureStride"
+    },
+    {
+      "id": 59,
+      "path": "/coastal-breeze-mens-blue-zipper-hoodie",
+      "type": null,
+      "name": "Hoodie Ritsleting Biru Pria Coastal Breeze"
+    },
+    {
+      "id": 103,
+      "path": "/azure-sculpted-slim-fit-mens-jeans",
+      "type": null,
+      "name": "Jeans Pria Azure Sculpted Slim Fit"
+    },
+    {
+      "id": 24,
+      "path": "/everfresh-mens-wrinkle-free-half-sleeve-100-cotton-tee",
+      "type": null,
+      "name": "Kaos EverFresh Pria Lengan Pendek 100% Katun Bebas Kusut"
+    },
+    {
+      "id": 15,
+      "path": "/young-trendsetter-boys-designer-and-fashionable-running-shoes",
+      "type": null,
+      "name": "Sepatu Lari Desainer & Fashionable Anak Laki-laki Trendsetter"
+    },
+    {
+      "id": 78,
+      "path": "/waverider-boys-half-sleeve-blue-full-graphic-printed-t-shirt-pack",
+      "type": null,
+      "name": "Paket Kaos WaveRider Anak Laki-Laki Lengan Pendek Biru (Full Graphic)"
+    },
+    {
+      "id": 115,
+      "path": "/oceanbreeze-girls-blue-comfort-sneakers",
+      "type": null,
+      "name": "OceanBreeze Sneakers Biru Nyaman untuk Anak Perempuan"
+    },
+    {
+      "id": 74,
+      "path": "/stylin-sprouts-denim-diva-jeans",
+      "type": null,
+      "name": "Stylin' Sprouts Denim Diva Jeans"
+    },
+    {
+      "id": 40,
+      "path": "/citrus-bloom-girls-orange-printed-t-shirt",
+      "type": null,
+      "name": "Kaos Cetak Oranye Anak Perempuan Citrus Bloom"
+    },
+    {
+      "id": 130,
+      "path": "/noir-elegance-womens-silk-satin-formal-dress",
+      "type": null,
+      "name": "Noir Elegance Gaun Formal Satin Sutra Lengan Panjang Wanita"
+    },
+    {
+      "id": 10,
+      "path": "/elegance-in-bloom-womens-black-floral-heels-with-stylish-bow",
+      "type": null,
+      "name": "Elegance in Bloom Heels Wanita Hitam Motif Floral dengan Bow Stylish"
+    },
+    {
+      "id": 65,
+      "path": "/powerpulse-womens-high-impact-sports-bra",
+      "type": null,
+      "name": "Sports Bra High Impact PowerPulse Wanita"
+    },
+    {
+      "id": 5,
+      "path": "/skyline-elegance-high-rise-slim-fit-womens-jeans",
+      "type": null,
+      "name": "Jeans Wanita Skyline Elegance High Rise Slim Fit"
+    },
+    {
+      "id": 1,
+      "path": "/blossom-breeze-cotton-printed-short-skirt",
+      "type": null,
+      "name": "Rok Pendek Katun Motif Blossom Breeze"
+    },
+    {
+      "id": 101,
+      "path": "/cinexperience-monthly-movie-pass",
+      "type": null,
+      "name": "CineXperience Monthly Movie Pass"
+    },
+    {
+      "id": 45,
+      "path": "/beginner-yoga-tutorial--300-hd-digital-video-tutorials-for-everyday-practice",
+      "type": null,
+      "name": "Tutorial Yoga Pemula - 300+ Tutorial Video Digital HD untuk Latihan Sehari-hari"
+    },
+    {
+      "id": 100,
+      "path": "/musicmaestro--learn-to-play-guitar-a-step-by-step-guide-for-beginners",
+      "type": null,
+      "name": "MusicMaestro - Belajar Gitar: Panduan Langkah demi Langkah untuk Pemula"
+    },
+    {
+      "id": 102,
+      "path": "/champions-mindset--book-on-practical-insights-and-strategies-for-success",
+      "type": null,
+      "name": "Champions Mindset \u2014 Wawasan Praktis dan Strategi untuk Sukses"
+    },
+    {
+      "id": 121,
+      "path": "/grand-royal-hall-reservation",
+      "type": null,
+      "name": "Reservasi Grand Royal Hall"
+    },
+    {
+      "id": 123,
+      "path": "/music-concert-rock-night-live",
+      "type": null,
+      "name": "Konser Musik: Rock Night Live"
+    },
+    {
+      "id": 125,
+      "path": "/vip-fine-dining-table-at-skyline-restaurant",
+      "type": null,
+      "name": "Meja Fine Dining VIP di Skyline Restaurant"
+    },
+    {
+      "id": 124,
+      "path": "/luxury-car-rental-bookings",
+      "type": null,
+      "name": "Pemesanan Rental Mobil Mewah"
+    },
+    {
+      "id": 122,
+      "path": "/premium-business-consultation-appointment",
+      "type": null,
+      "name": "Janji Konsultasi Bisnis Premium"
+    },
+    {
+      "id": 128,
+      "path": "/101-inch-android-tablet-with-octa-core-processor-64gb-storage",
+      "type": null,
+      "name": "Tablet Android 10,1 inci dengan Prosesor Octa-Core & Penyimpanan 64 GB"
+    },
+    {
+      "id": 129,
+      "path": "/smart-fitness-watch-with-heart-rate-monitor-activity-tracking",
+      "type": null,
+      "name": "Jam Kebugaran Pintar dengan Monitor Detak Jantung & Pelacakan Aktivitas"
+    },
+    {
+      "id": 127,
+      "path": "/20l-solo-microwave-oven-with-manual-controls",
+      "type": null,
+      "name": "Microwave Oven Solo 20 L dengan Kontrol Manual"
+    },
+    {
+      "id": 126,
+      "path": "/digital-air-fryer-with-touch-controls-45l",
+      "type": null,
+      "name": "Air Fryer Digital dengan Kontrol Sentuh \u2013 4,5 L"
+    }
+  ],
+  "addable": [
+    101,
+    128,
+    129,
+    127,
+    126
+  ]
+}
